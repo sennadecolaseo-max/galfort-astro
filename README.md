@@ -16,7 +16,7 @@ Deploy: Vercel (importar o repositório; `vercel.json` já define trailing slash
 Variáveis opcionais (`.env.example`):
 - `PUBLIC_GTM_ID`: Google Tag Manager (`GTM-PNWD6W5P`). Sem ele, nenhum script do Google carrega. O GA4 é configurado dentro do GTM.
 - `PUBLIC_GA_ID`: obsoleto. O site não lê mais esta variável; o GA4 agora é configurado dentro do GTM.
-- `PUBLIC_FORM_ENDPOINT`: endpoint do formulário (ex.: Formspree). Sem ele, o formulário abre o WhatsApp com a mensagem pronta.
+- Formulário de contato: envia por `fetch` para o Google Apps Script. Troque `APPS_SCRIPT_URL` em `src/components/ContactForm.astro`.
 
 ## Estrutura
 
@@ -55,7 +55,7 @@ Isso aplica `index,follow` e inclui a URL no `sitemap-index.xml`.
 2. **Revisar** os textos de `applications.ts` e do guia pilar com a Galfort. Acrescentar dados reais: obras, vãos, áreas, cidades.
 3. Se citar normas técnicas (ex.: ABNT NBR 8800), validar o texto antes de publicar.
 4. **Redes sociais**: informar os links reais e reativar no rodapé.
-5. Configurar `PUBLIC_GTM_ID` (na Vercel) e `PUBLIC_FORM_ENDPOINT`. `PUBLIC_GA_ID` está obsoleto.
+5. Configurar `PUBLIC_GTM_ID` (na Vercel) e a URL do Google Apps Script em `ContactForm.astro`. `PUBLIC_GA_ID` está obsoleto.
 6. Cadastrar o domínio no Search Console e enviar `sitemap-index.xml`.
 7. Alinhar o Perfil da Empresa no Google (nome, endereço, telefone) ao rodapé do site.
 8. Configurar redirecionamento do domínio antigo e `www` → apex no painel do domínio (Vercel).
