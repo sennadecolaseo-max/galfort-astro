@@ -1,5 +1,5 @@
 // Páginas de aplicação (uma URL por tipo de obra). Nascem noindex (ver seo.config.mjs).
-// Regra: nada de preço, prazo, número de obras ou norma sem confirmação. Textos genéricos e verdadeiros.
+// Regra: nada de preço, prazo ou número de obras. Normas só na frase genérica aprovada, sem nome de norma. Textos genéricos e verdadeiros.
 // Antes de liberar para indexação: a Galfort revisa cada texto e acrescenta dados reais (obras, vãos, áreas).
 
 export interface Faq { q: string; a: string }

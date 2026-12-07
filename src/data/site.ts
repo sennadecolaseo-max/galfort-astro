@@ -15,6 +15,8 @@ export const SITE = {
   foundedYear: 1984,
   years: 40,
   formerName: 'Construtora SR',
+  // Número do registro, quando a Galfort confirmar. Sem valor, o site não exibe o CREA.
+  crea: undefined as string | undefined,
   maxSpanMeters: 50,
   phoneDisplay: '(11) 94071-9907',
   phoneE164: '+5511940719907',

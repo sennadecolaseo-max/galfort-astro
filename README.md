@@ -53,7 +53,7 @@ Isso aplica `index,follow` e inclui a URL no `sitemap-index.xml`.
 
 1. **Alt das fotos** (`src/data/gallery.ts`, `ALT_OVERRIDES`): descrever o que cada foto mostra.
 2. **Revisar** os textos de `applications.ts` e do guia pilar com a Galfort. Acrescentar dados reais: obras, vãos, áreas, cidades.
-3. Se citar normas técnicas (ex.: ABNT NBR 8800), validar o texto antes de publicar.
+3. Não citar nome de norma. O texto aprovado é: executadas dentro das normas técnicas aplicáveis a cada etapa da obra.
 4. **Redes sociais**: informar os links reais e reativar no rodapé.
 5. Configurar `PUBLIC_GTM_ID` (na Vercel) e a URL do Google Apps Script em `ContactForm.astro`. `PUBLIC_GA_ID` está obsoleto.
 6. Cadastrar o domínio no Search Console e enviar `sitemap-index.xml`.

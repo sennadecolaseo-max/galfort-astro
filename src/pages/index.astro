@@ -48,8 +48,9 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Rua Manoel d
     <div class="container prose">
       <h2 id="sobre-galfort">Sobre a Galfort</h2>
       <p>A Galfort foi fundada em {SITE.foundedYear}, originalmente como {SITE.formerName}, na Grande São Paulo.</p>
-      <p>Executando obras em todo o território nacional, em diversos segmentos de empresas.</p>
-      <p>Utilizando-se de métodos construtivos de ponta e de projetos com as mais avançadas técnicas.</p>
+      <p>Diversas obras em todo o Brasil, em diversos segmentos de empresas.</p>
+      <p>Utilizando-se de métodos construtivos de ponta, as obras são executadas dentro das normas técnicas aplicáveis a cada etapa da obra.</p>
+      {SITE.crea ? <p>Empresa registrada no CREA {SITE.crea}</p> : null}
     </div>
   </section>
 
