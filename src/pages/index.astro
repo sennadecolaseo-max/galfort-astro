@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
+import CreaRegistro from '../components/CreaRegistro.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -47,10 +48,8 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Rua Manoel d
   <section class="section" id="sobre-nos" aria-labelledby="sobre-galfort">
     <div class="container prose">
       <h2 id="sobre-galfort">Sobre a Galfort</h2>
-      <p>A Galfort foi fundada em {SITE.foundedYear}, originalmente como {SITE.formerName}, na Grande São Paulo.</p>
-      <p>Diversas obras em todo o Brasil, em diversos segmentos de empresas.</p>
-      <p>Utilizando-se de métodos construtivos de ponta, as obras são executadas dentro das normas técnicas aplicáveis a cada etapa da obra.</p>
-      {SITE.crea ? <p>Empresa registrada no CREA {SITE.crea}</p> : null}
+      <p>A Galfort foi fundada em {SITE.foundedYear}, originalmente como {SITE.formerName}, na Grande São Paulo. A empresa nasceu da parceria entre um estudante de engenharia e seu professor de estruturas metálicas, que começaram a prospectar obras. Desde então, a Galfort executa diversas obras em todo o Brasil, com métodos construtivos de ponta e dentro das normas técnicas aplicáveis a cada etapa da obra.</p>
+      <CreaRegistro />
     </div>
   </section>
 

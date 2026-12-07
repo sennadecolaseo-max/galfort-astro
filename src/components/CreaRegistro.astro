@@ -1,0 +1,19 @@
+---
+import Pic from './Pic.astro';
+import { asset } from '../lib/images';
+import { SITE } from '../data/site';
+
+const crea = SITE.crea;
+const logo = asset('selos/crea-sp.png');
+const alt = 'CREA-SP – Conselho Regional de Engenharia e Agronomia de São Paulo';
+---
+{crea && (
+  <div class="crea-registro">
+    {logo && (
+      <a class="crea-registro__logo" href="https://www.crea-sp.org.br" target="_blank" rel="noopener noreferrer">
+        <Pic src="selos/crea-sp.png" alt={alt} widths={[160, 320]} sizes="160px" quality={80} />
+      </a>
+    )}
+    <p>Empresa registrada no CREA-{crea.uf}, registro nº {crea.numero}</p>
+  </div>
+)}

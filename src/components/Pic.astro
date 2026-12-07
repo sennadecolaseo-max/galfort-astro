@@ -11,8 +11,9 @@ interface Props {
   eager?: boolean;        // acima da dobra, mas não é o LCP (ex.: logo): eager sem fetchpriority
   class?: string;
   quality?: number;
+  format?: 'webp' | 'png' | 'jpg' | 'jpeg' | 'avif';
 }
-const { src, alt, widths = [400, 800, 1200], sizes = '(min-width: 1140px) 360px, 100vw', priority = false, eager = false, class: cls, quality = 60 } = Astro.props;
+const { src, alt, widths = [400, 800, 1200], sizes = '(min-width: 1140px) 360px, 100vw', priority = false, eager = false, class: cls, quality = 60, format = 'webp' } = Astro.props;
 const img = asset(src);
 ---
 {img ? (
@@ -22,6 +23,7 @@ const img = asset(src);
     widths={widths}
     sizes={sizes}
     quality={quality}
+    format={format}
     class={cls}
     loading={priority || eager ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : 'auto'}

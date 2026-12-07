@@ -161,6 +161,12 @@ main.has-solid-header { padding-top: var(--header-h); }
 .footer ul { list-style: none; margin: 0; padding: 0; }
 .footer li { padding: 3px 0; }
 .footer .logo img { height: 72px; width: auto; margin-bottom: 16px; }
+.crea-registro { display: flex; align-items: center; gap: 12px; margin: 0 0 1em; }
+.crea-registro__logo { display: inline-flex; flex: none; align-items: center; justify-content: center; max-width: 46%; background: #eeeeee; border-radius: 6px; padding: 4px 8px; line-height: 0; text-decoration: none; }
+.crea-registro__logo:hover { text-decoration: none; }
+.crea-registro__logo img, .crea-registro__logo .ph { display: block; width: auto; height: auto; max-width: 100%; max-height: 40px; object-fit: contain; }
+.crea-registro p { margin: 0; min-width: 0; }
+@media (min-width: 801px) { .crea-registro__logo img, .crea-registro__logo .ph { max-height: 48px; } }
 .footer__copy { margin-top: 36px; text-align: center; font-size: .8rem; color: #bbb; }
 .tel { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
 @media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr; } }

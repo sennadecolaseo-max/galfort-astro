@@ -46,6 +46,15 @@ const graph: Record<string, unknown>[] = [
     telephone: SITE.phoneE164,
     ...(logo ? { logo, image: logo } : {}),
     foundingDate: String(SITE.foundedYear),
+    ...(SITE.crea
+      ? {
+          identifier: {
+            '@type': 'PropertyValue',
+            propertyID: `CREA-${SITE.crea.uf}`,
+            value: SITE.crea.numero,
+          },
+        }
+      : {}),
     areaServed: { '@type': 'Country', name: 'Brasil' },
     address: {
       '@type': 'PostalAddress',
