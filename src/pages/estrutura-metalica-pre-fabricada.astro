@@ -8,9 +8,11 @@ import { SITE } from '../data/site';
 
 const faq = [
   { q: 'O que é uma estrutura metálica pré-fabricada?', a: 'É uma estrutura em que as peças de aço são fabricadas previamente em fábrica e montadas no local da obra. Isso traz agilidade, precisão e qualidade ao resultado final.' },
+  { q: 'Estrutura metálica pré-fabricada é mais rápida que a construção convencional?', a: 'Em geral, a montagem no local é mais rápida porque as peças chegam prontas para montar, e a fabricação pode avançar enquanto o terreno é preparado. O prazo total depende do tamanho e da complexidade de cada obra.' },
   { q: 'Quais obras podem usar estrutura metálica?', a: 'Galpões, mezaninos, ginásios, edifícios, obras industriais, logísticas e comerciais. O projeto é sempre personalizado.' },
   { q: 'Qual o maior vão livre que a Galfort atende?', a: `Vãos livres de até ${SITE.maxSpanMeters} metros, conforme o projeto.` },
-  { q: 'Quem deve projetar a estrutura?', a: 'Um profissional habilitado. As obras são executadas dentro das normas técnicas aplicáveis a cada etapa da obra. A Galfort orienta cada cliente conforme o tipo de obra.' },
+  { q: 'O que influencia o valor de uma estrutura metálica pré-fabricada?', a: 'Área, vão livre, pé-direito, cargas previstas, cobertura, fechamentos e condições do local. Como cada projeto é sob medida, a estimativa sai do briefing da sua obra — peça pelo WhatsApp com medidas aproximadas e cidade.' },
+  { q: 'Quem deve projetar a estrutura?', a: 'Um profissional habilitado. Pergunte a qualquer fornecedor quem assina o projeto e quem responde tecnicamente pela obra. A Galfort orienta cada cliente conforme o tipo de obra.' },
   { q: 'Como peço um orçamento?', a: 'Pelo WhatsApp (11) 94071-9907. Informe o tipo de obra, as medidas aproximadas e a cidade.' },
 ];
 
@@ -20,15 +22,18 @@ const faqSchema = {
 };
 ---
 <Base
-  title="O que é Estrutura Metálica Pré-Fabricada? | Galfort"
-  description="Entenda o que é estrutura metálica pré-fabricada, como funciona, vantagens e onde usar: galpões, mezaninos, ginásios e edifícios. Guia da Galfort."
+  title="Estrutura Metálica Pré-Fabricada: o que é | Galfort"
+  description="O que é estrutura metálica pré-fabricada, como funciona, vantagens, limites e onde usar: galpões, mezaninos, ginásios e edifícios. Guia direto da Galfort."
   path="/estrutura-metalica-pre-fabricada/"
   solidHeader
+  ogImage="images/estrutura_metalica.webp"
+  ogImageAlt="Estrutura metálica de aço contra o céu azul"
   breadcrumbs={[{ name: 'Início', path: '/' }, { name: 'Estrutura metálica pré-fabricada', path: '/estrutura-metalica-pre-fabricada/' }]}
   schema={[faqSchema]}
 >
   <section class="cta-band" style="text-align:left">
     <div class="container prose">
+      <p class="breadcrumbs"><a href="/">Início</a> › Estrutura metálica pré-fabricada</p>
       <h1>Estrutura metálica pré-fabricada: o que é e quando usar</h1>
       <p>Um guia direto da Galfort, com mais de {SITE.years} anos de atuação em estruturas metálicas pré-fabricadas.</p>
     </div>
@@ -38,8 +43,8 @@ const faqSchema = {
     <div class="container about">
       <div class="prose">
         <h2>O que é estrutura metálica pré-fabricada</h2>
-        <p>Os componentes de aço são fabricados previamente em fábricas e montados no local da obra. Esse método garante agilidade no processo, além de maior precisão e qualidade no resultado final.</p>
-        <p>As estruturas metálicas são versáteis. Servem para galpões, edifícios e muitos outros projetos. O aço também é reciclável.</p>
+        <p>Estrutura metálica pré-fabricada é o sistema em que as peças de aço — pilares, vigas, treliças e demais componentes — são fabricadas previamente, em ambiente controlado, e depois transportadas e montadas no local da obra. Em vez de "construir" a estrutura no canteiro, a equipe monta um conjunto de peças já dimensionadas em projeto.</p>
+        <p>É esse desenho prévio que permite os grandes vãos livres: nos projetos da Galfort, até {SITE.maxSpanMeters} metros sem pilares intermediários. O aço também é reciclável, e as peças chegam à obra com medidas precisas, o que organiza a montagem e reduz retrabalho.</p>
       </div>
       <div class="about__img"><Pic src="images/estrutura_metalica.webp" alt="Estrutura metálica de aço contra o céu azul" widths={[480, 800]} sizes="(min-width: 800px) 540px, 100vw" /></div>
     </div>
@@ -47,27 +52,51 @@ const faqSchema = {
 
   <section class="section section--soft">
     <div class="container prose">
-      <h2>Como funciona, da ideia à montagem</h2>
-      <p>O caminho costuma seguir quatro etapas gerais. Cada obra tem detalhes próprios.</p>
-      <ol>
-        <li><strong>Briefing:</strong> uso do espaço, medidas, cargas e local.</li>
-        <li><strong>Projeto:</strong> definição da estrutura sob medida.</li>
-        <li><strong>Fabricação:</strong> peças produzidas previamente em fábrica.</li>
-        <li><strong>Montagem:</strong> instalação no local da obra.</li>
-      </ol>
+      <h2>Pré-fabricada ou convencional: qual faz sentido</h2>
+      <p>A estrutura pré-fabricada em aço costuma valer a pena quando a obra pede vão livre amplo, montagem rápida no local ou possibilidade de ampliação futura. Como a fabricação avança fora do canteiro, parte do trabalho acontece em paralelo à preparação do terreno.</p>
+      <p>A construção convencional pode fazer mais sentido em obras pequenas, muito compartimentadas ou em que o vão livre não é um problema. Não existe resposta única: o que decide é o uso do espaço, as cargas, o prazo desejado e o orçamento disponível. Desconfie de quem promete o sistema ideal sem perguntar para que o espaço vai servir.</p>
+      <ul>
+        <li><strong>Vão livre grande</strong> (galpão, quadra, salão de vendas): o aço pré-fabricado leva vantagem.</li>
+        <li><strong>Ampliação futura prevista:</strong> módulos metálicos facilitam crescer no comprimento.</li>
+        <li><strong>Obra pequena e compartimentada:</strong> avalie também a alternativa convencional.</li>
+        <li><strong>Prazo apertado de montagem:</strong> peças prontas encurtam a etapa no local.</li>
+      </ul>
     </div>
   </section>
 
   <section class="section">
     <div class="container prose">
-      <h2>Vantagens da estrutura metálica</h2>
+      <h2>Como funciona, da ideia à montagem</h2>
+      <p>O caminho costuma seguir quatro etapas gerais. Cada obra tem detalhes próprios, mas a ordem é esta:</p>
+      <ol>
+        <li><strong>Briefing:</strong> uso do espaço, medidas, cargas, altura desejada e cidade da obra. É aqui que se define o que a estrutura precisa resolver.</li>
+        <li><strong>Projeto:</strong> dimensionamento da estrutura sob medida para aquele uso — vãos, pilares, cobertura e fechamentos.</li>
+        <li><strong>Fabricação:</strong> as peças de aço são produzidas previamente, já nas medidas do projeto.</li>
+        <li><strong>Montagem:</strong> as peças chegam ao local e são instaladas, formando a estrutura.</li>
+      </ol>
+      <p>Você não precisa ter projeto pronto para a primeira etapa: medidas aproximadas, o uso pretendido e fotos do local já permitem uma conversa produtiva.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container prose">
+      <h2>Vantagens e limites que vale conhecer</h2>
       <ul>
-        <li><strong>Agilidade:</strong> peças prontas aceleram a montagem.</li>
-        <li><strong>Precisão:</strong> fabricação prévia favorece a qualidade.</li>
-        <li><strong>Vãos livres:</strong> até {SITE.maxSpanMeters} metros em projetos da Galfort.</li>
-        <li><strong>Versatilidade:</strong> serve a vários setores.</li>
+        <li><strong>Agilidade:</strong> peças prontas aceleram a montagem no local.</li>
+        <li><strong>Precisão:</strong> a fabricação prévia favorece medidas exatas e menos retrabalho.</li>
+        <li><strong>Vãos livres:</strong> até {SITE.maxSpanMeters} metros em projetos da Galfort, sem pilares no meio do espaço.</li>
+        <li><strong>Versatilidade:</strong> o mesmo sistema atende galpões, mezaninos, ginásios, edifícios e obras industriais, logísticas e comerciais.</li>
         <li><strong>Sustentabilidade:</strong> o aço é reciclável.</li>
       </ul>
+      <p>Os limites também existem e devem entrar na conversa: o projeto precisa ser dimensionado por profissional habilitado para as cargas reais da obra; ambientes agressivos (umidade, produtos químicos, maresia) pedem proteção adequada das peças; e fundações e o estado do terreno influenciam qualquer estrutura, metálica ou não. Pergunte a qualquer fornecedor quem assina o projeto, quem responde tecnicamente pela obra e o que está incluído — e o que não está — no orçamento.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>O que define o custo (e por que não há tabela pronta)</h2>
+      <p>O valor de uma estrutura metálica pré-fabricada nasce das variáveis do projeto: área total, vão livre, pé-direito, cargas previstas, tipo de cobertura, fechamentos laterais e condições do local da obra. Dois galpões com a mesma área podem custar bem diferente se um pede vão de 40 metros e o outro, de 20.</p>
+      <p>Por isso a Galfort orça sob medida, a partir do briefing. Para receber uma estimativa, envie pelo WhatsApp o tipo de obra, as medidas aproximadas e a cidade.</p>
     </div>
   </section>
 
@@ -76,7 +105,7 @@ const faqSchema = {
       <h2>Onde usar</h2>
       <div class="cards">
         {APPLICATIONS.map((a) => (
-          <a class="card" href={`/estruturas-metalicas/${a.slug}/`}><strong>{a.label}</strong>{a.h1}</a>
+          <a class="card" href={`/estruturas-metalicas/${a.slug}/`}><strong>{a.anchor}</strong>{a.h1}</a>
         ))}
       </div>
     </div>

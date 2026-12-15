@@ -13,11 +13,14 @@ const a = SITE.address;
   path="/contato/"
   pageType="ContactPage"
   solidHeader
+  ogImage="trabalhos/14.webp"
+  ogImageAlt="Fachada de galpão com escritório em tijolo aparente e letreiro da empresa, vista da rua"
   breadcrumbs={[{ name: 'Início', path: '/' }, { name: 'Contato', path: '/contato/' }]}
 >
   <section class="section">
     <div class="container contact">
       <div>
+        <p class="breadcrumbs breadcrumbs--dark"><a href="/">Início</a> › Contato</p>
         <h1 style="color:var(--navy);font-size:2.4rem">Fale Conosco</h1>
         <p>Conte o que você precisa: tipo de obra, medidas aproximadas e cidade. Respondemos pelo WhatsApp.</p>
         <p><WhatsAppButton label="Chamar no WhatsApp" track="whatsapp_contato" /></p>

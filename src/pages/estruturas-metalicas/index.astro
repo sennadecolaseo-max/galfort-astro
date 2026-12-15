@@ -10,19 +10,34 @@ import { SITE } from '../../data/site';
   path="/estruturas-metalicas/"
   pageType="CollectionPage"
   solidHeader
+  ogImage="trabalhos/22.webp"
+  ogImageAlt="Grande galpão de fechamento metálico azul em terreno em declive"
   breadcrumbs={[{ name: 'Início', path: '/' }, { name: 'Estruturas metálicas', path: '/estruturas-metalicas/' }]}
 >
   <section class="cta-band" style="text-align:left">
-    <div class="container">
+    <div class="container prose">
+      <p class="breadcrumbs"><a href="/">Início</a> › Estruturas metálicas</p>
       <h1>Estruturas metálicas por aplicação</h1>
       <p>Projetos personalizados, vãos livres de até {SITE.maxSpanMeters} metros e mais de {SITE.years} anos de experiência.</p>
     </div>
   </section>
+
   <section class="section">
+    <div class="container prose">
+      <h2>Qual aplicação é a sua?</h2>
+      <p>A mesma tecnologia — peças de aço fabricadas previamente e montadas no local — resolve problemas bem diferentes. O que muda de uma aplicação para outra é a pergunta que manda no projeto: cobrir uma área ampla sem pilares, armazenar e expedir mercadorias, moldar a estrutura a um processo de fabricação, criar um pavimento novo ou receber público com conforto.</p>
+      <p>Se a necessidade é uma cobertura ampla de vão livre, comece pelos <a href="/estruturas-metalicas/galpoes/">galpões em estrutura metálica</a>. Se a operação é armazenar, separar e expedir, veja as <a href="/estruturas-metalicas/logistica/">estruturas metálicas para logística e armazenagem</a>. Se a estrutura precisa acompanhar máquinas, cargas e fluxo de produção, o caminho são as <a href="/estruturas-metalicas/industrial/">estruturas metálicas industriais sob medida</a>. Para ganhar área sem mudar de endereço, os <a href="/estruturas-metalicas/mezaninos/">mezaninos em estrutura metálica</a> criam um pavimento dentro do espaço que você já tem.</p>
+      <p>Espaços que recebem público têm páginas próprias: <a href="/estruturas-metalicas/comercial/">estruturas metálicas para obras comerciais</a>, como lojas e supermercados, e <a href="/estruturas-metalicas/ginasios/">ginásios e coberturas esportivas em estrutura metálica</a>, onde o vão livre deixa a área de jogo desimpedida. Para vários pavimentos, veja os <a href="/estruturas-metalicas/edificios/">edifícios em estrutura metálica</a>.</p>
+      <p>Não sabe ainda em qual caso o seu projeto se encaixa? Entenda primeiro <a href="/estrutura-metalica-pre-fabricada/">o que é estrutura metálica pré-fabricada e quando usar</a> — ou descreva a obra pelo WhatsApp que a Galfort indica o caminho.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
     <div class="container">
+      <h2>Aplicações</h2>
       <div class="cards">
         {APPLICATIONS.map((a) => (
-          <a class="card" href={`/estruturas-metalicas/${a.slug}/`}><strong>{a.label}</strong>{a.lead}</a>
+          <a class="card" href={`/estruturas-metalicas/${a.slug}/`}><strong>{a.anchor}</strong>{a.lead}</a>
         ))}
       </div>
     </div>

@@ -6,27 +6,52 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { getImage } from 'astro:assets';
 import { asset } from '../lib/images';
 import { GALLERY } from '../data/gallery';
+import { bySlug } from '../data/applications';
+import { SITE } from '../data/site';
 
 const items = await Promise.all(
   GALLERY.map(async (g) => {
     const img = asset(`trabalhos/${g.n}.webp`);
     const full = img ? (await getImage({ src: img, width: 1600, format: 'webp', quality: 80 })).src : '#';
-    return { ...g, full };
+    return { ...g, full, appData: g.app ? bySlug(g.app) : undefined };
   })
 );
+
+const imageSchema = {
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/galeria/#imagens`,
+  name: 'Galeria de obras em estrutura metálica da Galfort',
+  numberOfItems: items.length,
+  itemListElement: items
+    .filter((g) => g.full !== '#')
+    .map((g, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'ImageObject',
+        contentUrl: new URL(g.full, SITE.url).href,
+        caption: g.alt,
+        name: g.alt,
+      },
+    })),
+};
 ---
 <Base
   title="Galeria de Obras em Estrutura Metálica | Galfort"
-  description="Galeria de obras da Galfort: estruturas metálicas pré-fabricadas para indústrias, ginásios, comércio e mais. Veja os projetos e peça orçamento."
+  description="Fotos de obras da Galfort: galpões, centros logísticos, ginásios, lojas e estruturas metálicas pré-fabricadas em montagem. Veja a galeria e peça orçamento."
   path="/galeria/"
   pageType="CollectionPage"
   solidHeader
+  ogImage="trabalhos/43.webp"
+  ogImageAlt="Ginásio coberto com telhado metálico curvo e fachada de bloco"
   breadcrumbs={[{ name: 'Início', path: '/' }, { name: 'Galeria', path: '/galeria/' }]}
+  schema={[imageSchema]}
 >
   <section class="cta-band" style="text-align:left">
-    <div class="container">
-      <h1>Nosso Portfólio de Projetos</h1>
-      <p>Explore nossa galeria de trabalhos realizados. Aqui você encontrará imagens dos projetos que desenvolvemos, mostrando a qualidade, dedicação e criatividade que colocamos em cada entrega.</p>
+    <div class="container prose">
+      <p class="breadcrumbs"><a href="/">Início</a> › Galeria</p>
+      <h1>Galeria de obras em estrutura metálica</h1>
+      <p>Fotos de estruturas metálicas pré-fabricadas da Galfort: <a href="/estruturas-metalicas/galpoes/" style="color:#fff">galpões em estrutura metálica</a>, <a href="/estruturas-metalicas/logistica/" style="color:#fff">estruturas para logística e armazenagem</a>, <a href="/estruturas-metalicas/ginasios/" style="color:#fff">ginásios e coberturas esportivas</a>, lojas e obras em montagem. Clique numa foto para ampliar.</p>
       <WhatsAppButton label="Fale conosco" track="whatsapp_galeria_topo" />
     </div>
   </section>
@@ -35,9 +60,15 @@ const items = await Promise.all(
     <div class="container">
       <div class="gallery" id="gallery">
         {items.map((g) => (
-          <a href={g.full} data-full={g.full} aria-label={`Ampliar imagem: ${g.alt}`}>
-            <Pic src={`trabalhos/${g.n}.webp`} alt={g.alt} widths={[320, 480, 640]} sizes="(min-width: 1140px) 270px, (min-width: 600px) 33vw, 50vw" />
-          </a>
+          <figure class="gallery__item">
+            <a href={g.full} data-full={g.full} aria-label={`Ampliar imagem: ${g.alt}`}>
+              <Pic src={`trabalhos/${g.n}.webp`} alt={g.alt} widths={[320, 480, 640]} sizes="(min-width: 1140px) 270px, (min-width: 600px) 33vw, 50vw" />
+            </a>
+            <figcaption>
+              {g.alt}
+              {g.appData && <> · <a href={`/estruturas-metalicas/${g.appData.slug}/`}>Ver {g.appData.anchor}</a></>}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
