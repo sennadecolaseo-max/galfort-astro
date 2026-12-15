@@ -14,7 +14,7 @@ npm run build             # gera dist/
 Deploy: Vercel (importar o repositório; `vercel.json` já define trailing slash, cache e headers).
 
 Variáveis opcionais (`.env.example`):
-- `PUBLIC_GTM_ID`: Google Tag Manager (`GTM-PNWD6W5P`). Sem ele, nenhum script do Google carrega. O GA4 é configurado dentro do GTM.
+- `PUBLIC_GTM_ID`: Google Tag Manager (`GTM-PNWD6W5P`). Sem ele, nenhum script do Google carrega. O GA4 é configurado dentro do GTM. O GTM só carrega após o aceite no banner de cookies (Consent Mode v2, defaults negados).
 - `PUBLIC_GA_ID`: obsoleto. O site não lê mais esta variável; o GA4 agora é configurado dentro do GTM.
 - Formulário de contato: envia por `fetch` para o Google Apps Script. Troque `APPS_SCRIPT_URL` em `src/components/ContactForm.astro`.
 
@@ -25,8 +25,9 @@ Variáveis opcionais (`.env.example`):
 | `/` | `src/pages/index.astro` | Sim |
 | `/galeria/` | `src/pages/galeria.astro` | Sim |
 | `/contato/` | `src/pages/contato.astro` | Sim |
-| `/estrutura-metalica-pre-fabricada/` | guia pilar | Não (aguarda revisão) |
-| `/estruturas-metalicas/` e `/<slug>/` (7 aplicações) | `src/pages/estruturas-metalicas/` | Não (aguarda revisão) |
+| `/estrutura-metalica-pre-fabricada/` | guia pilar | Sim (desde 2026-11-27) |
+| `/estruturas-metalicas/` e `/<slug>/` (7 aplicações) | `src/pages/estruturas-metalicas/` | Sim (desde 2026-11-27) |
+| `/privacidade/` | `src/pages/privacidade.astro` | Sim |
 
 Conteúdo editável em `src/data/` (`site.ts`, `applications.ts`, `gallery.ts`, `clients.ts`).
 
@@ -49,17 +50,18 @@ Isso aplica `index,follow` e inclui a URL no `sitemap-index.xml`.
 - Formulário funcional e cliques de WhatsApp enviados à dataLayer (evento `generate_lead`), para o GTM disparar.
 - Rodapé sem crédito de desenvolvedor e sem links `#` de redes sociais.
 
-## Pendências antes de liberar a indexação
+## Pendências
 
-1. **Alt das fotos** (`src/data/gallery.ts`, `ALT_OVERRIDES`): descrever o que cada foto mostra.
-2. **Revisar** os textos de `applications.ts` e do guia pilar com a Galfort. Acrescentar dados reais: obras, vãos, áreas, cidades.
-3. Não citar nome de norma. O texto aprovado é: executadas dentro das normas técnicas aplicáveis a cada etapa da obra.
-4. **Redes sociais**: informar os links reais e reativar no rodapé.
-5. Configurar `PUBLIC_GTM_ID` (na Vercel) e a URL do Google Apps Script em `ContactForm.astro`. `PUBLIC_GA_ID` está obsoleto.
-6. Cadastrar o domínio no Search Console e enviar `sitemap-index.xml`.
-7. Alinhar o Perfil da Empresa no Google (nome, endereço, telefone) ao rodapé do site.
-8. Configurar redirecionamento do domínio antigo e `www` → apex no painel do domínio (Vercel).
-9. Conferir PageSpeed/Core Web Vitals com as imagens reais.
+Indexação liberada em 2026-11-27 para as 12 rotas originais (13 com `/privacidade/`).
+
+1. **Revisar** os textos de `applications.ts` e do guia pilar com a Galfort. Acrescentar dados reais: obras, vãos, áreas, cidades.
+2. Não citar nome de norma. O texto aprovado é: executadas dentro das normas técnicas aplicáveis a cada etapa da obra.
+3. **Redes sociais**: informar os links reais e reativar no rodapé.
+4. Configurar `PUBLIC_GTM_ID` (na Vercel) e a URL do Google Apps Script em `ContactForm.astro`. `PUBLIC_GA_ID` está obsoleto.
+5. Cadastrar o domínio no Search Console e enviar `sitemap-index.xml`.
+6. Alinhar o Perfil da Empresa no Google (nome, endereço, telefone) ao rodapé do site.
+7. Configurar redirecionamento do domínio antigo e `www` → apex no painel do domínio (Vercel).
+8. Conferir PageSpeed/Core Web Vitals com as imagens reais.
 
 ## Próximos passos de crescimento orgânico
 

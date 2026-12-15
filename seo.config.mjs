@@ -1,11 +1,13 @@
 // Portão de indexação (zero fabricação).
 // Páginas novas nascem com `false`: ficam noindex e fora do sitemap.
 // Depois que a Galfort revisar o texto, troque para `true` e faça o deploy.
-// Home, galeria e contato refletem conteúdo já publicado em galfort.com.br e nascem indexáveis.
+// As 12 rotas originais foram liberadas para indexação em 2026-11-27;
+// /privacidade/ entra indexável neste PR (13 URLs no sitemap).
 export const REVIEWED = {
   '/': true,
   '/galeria/': true,
   '/contato/': true,
+  '/privacidade/': true,
   '/estrutura-metalica-pre-fabricada/': true,
   '/estruturas-metalicas/': true,
   '/estruturas-metalicas/galpoes/': true,

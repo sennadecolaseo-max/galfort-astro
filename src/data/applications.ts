@@ -1,4 +1,4 @@
-// Páginas de aplicação (uma URL por tipo de obra). Nascem noindex (ver seo.config.mjs).
+// Páginas de aplicação (uma URL por tipo de obra), indexáveis desde 2026-11-27 (ver seo.config.mjs).
 // Regra: nada de preço, prazo ou número de obras. Normas só na frase genérica aprovada, sem nome de norma. Textos genéricos e verdadeiros.
 // Antes de liberar para indexação: a Galfort revisa cada texto e acrescenta dados reais (obras, vãos, áreas).
 
@@ -141,7 +141,7 @@ export const APPLICATIONS: Application[] = [
       },
     ],
     faq: [
-      { q: 'A Galfort faz o projeto arquitetônico?', a: 'Confirme com a Galfort pelo WhatsApp o escopo de cada obra: projeto, fabricação e montagem.' },
+      { q: 'A Galfort faz o projeto arquitetônico?', a: 'O escopo de cada obra — projeto, fabricação e montagem — é definido no orçamento, conforme o tipo de edifício e os projetos que você já tem. Conte o seu caso pelo WhatsApp e a Galfort indica o caminho.' },
       faqProjeto,
       faqPrazo,
     ],

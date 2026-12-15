@@ -26,8 +26,8 @@ const a = SITE.address;
         {a.neighborhood ? `${a.neighborhood} – ` : ''}{a.city}/{a.region}
         {a.postalCode ? <><br />CEP {a.postalCode}</> : null}
       </address>
-      <a class="tel" href={`tel:${SITE.phoneE164}`}><Icon name="phone" size={22} /> {SITE.phoneDisplay}</a>
+      <a class="tel" href={`tel:${SITE.phoneE164}`} data-track="telefone_rodape"><Icon name="phone" size={22} /> {SITE.phoneDisplay}</a>
     </div>
   </div>
-  <p class="footer__copy">© {new Date().getFullYear()} {SITE.name} – {SITE.legalTagline}. Todos os direitos reservados.</p>
+  <p class="footer__copy">© {new Date().getFullYear()} {SITE.name} – {SITE.legalTagline}. Todos os direitos reservados. · <a href="/privacidade/">Política de privacidade</a> · <button class="footer__link" type="button" data-consent-open>Preferências de cookies</button></p>
 </footer>

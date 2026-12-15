@@ -1,4 +1,5 @@
-// Roda antes do build. Avisa (não falha) se faltarem imagens em src/assets/.
+// Roda antes do build. Falha o build se faltarem imagens em src/assets/,
+// para um deploy sem fotos não passar silencioso com placeholders.
 import { access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +11,8 @@ for (const rel of IMAGES) {
   try { await access(join(root, rel)); } catch { missing.push(rel); }
 }
 if (missing.length) {
-  console.warn(`\n⚠ Faltam ${missing.length} de ${IMAGES.length} imagens em src/assets/. Rode: npm run images:download\n`);
-  if (process.env.CI || process.env.VERCEL) {
-    console.warn('Build seguirá com placeholders. Commite as imagens em src/assets/ antes do deploy.\n');
-  }
+  console.error(`\n✗ Faltam ${missing.length} de ${IMAGES.length} imagens em src/assets/:`);
+  for (const rel of missing) console.error(`  - ${rel}`);
+  console.error('Rode: npm run images:download\n');
+  process.exit(1);
 }

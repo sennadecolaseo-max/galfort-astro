@@ -105,9 +105,38 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {gtmId && (
-      <script is:inline set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`} />
-    )}
+    <script is:inline set:html={`
+      // Consent Mode v2: tudo negado por padrão; o GTM só carrega após aceite no banner.
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      window.__galfortGtmId = ${JSON.stringify(gtmId ?? '')};
+      window.__galfortLoadGtm = function () {
+        if (!window.__galfortGtmId || window.__galfortGtmLoaded) return;
+        window.__galfortGtmLoaded = true;
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted'
+        });
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + window.__galfortGtmId;
+        document.head.appendChild(j);
+      };
+      try {
+        if (localStorage.getItem('galfort-consent') === 'granted') window.__galfortLoadGtm();
+      } catch (e) { /* localStorage indisponível: banner decide */ }
+    `} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -133,9 +162,6 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
-    {gtmId && (
-      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-    )}
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <Header solid={solidHeader} />
     <main id="conteudo" class={solidHeader ? 'has-solid-header' : ''}>
@@ -143,6 +169,39 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
     </main>
     <Footer />
     <WhatsAppFloat />
+    <div class="consent" data-consent-banner role="region" aria-label="Preferências de cookies" hidden>
+      <p>Usamos cookies de medição (Google Tag Manager/Analytics) para entender como o site é usado. Eles só são ativados com o seu aceite. Saiba mais na <a href="/privacidade/">política de privacidade</a>.</p>
+      <div class="consent__actions">
+        <button class="btn btn--ghost" type="button" data-consent="denied">Recusar</button>
+        <button class="btn" type="button" data-consent="granted">Aceitar</button>
+      </div>
+    </div>
+    <script>
+      // Banner de consentimento: escolha persistida; "Preferências de cookies" reabre.
+      const banner = document.querySelector('[data-consent-banner]');
+      if (banner instanceof HTMLElement) {
+        let choice = null;
+        try { choice = localStorage.getItem('galfort-consent'); } catch {}
+        if (choice !== 'granted' && choice !== 'denied') banner.hidden = false;
+        banner.addEventListener('click', (e) => {
+          const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-consent]');
+          if (!btn) return;
+          const value = btn.dataset.consent === 'granted' ? 'granted' : 'denied';
+          try { localStorage.setItem('galfort-consent', value); } catch {}
+          banner.hidden = true;
+          if (value === 'granted') (window as any).__galfortLoadGtm?.();
+          // Revogação com GTM já carregado nesta sessão: recarrega sem medição.
+          if (value === 'denied' && (window as any).__galfortGtmLoaded) window.location.reload();
+        });
+        document.addEventListener('click', (e) => {
+          const opener = (e.target as HTMLElement).closest('[data-consent-open]');
+          if (!opener) return;
+          e.preventDefault();
+          banner.hidden = false;
+          banner.querySelector<HTMLButtonElement>('[data-consent="granted"]')?.focus();
+        });
+      }
+    </script>
     <script>
       // Envia cliques de WhatsApp para a dataLayer (o GTM dispara o evento no GA4).
       document.addEventListener('click', (e) => {

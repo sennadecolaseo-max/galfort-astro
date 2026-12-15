@@ -25,7 +25,7 @@ const a = SITE.address;
       </div>
       <div>
         <h2 style="font-size:1.5rem">Localização</h2>
-        <address class="nap">{a.street}<br />{a.neighborhood ? <>{a.neighborhood} – </> : null}{a.city}/{a.region}{a.postalCode ? <><br />CEP {a.postalCode}</> : null}<br />Telefone e WhatsApp: <a href={`tel:${SITE.phoneE164}`}>{SITE.phoneDisplay}</a></address>
+        <address class="nap">{a.street}<br />{a.neighborhood ? <>{a.neighborhood} – </> : null}{a.city}/{a.region}{a.postalCode ? <><br />CEP {a.postalCode}</> : null}<br />Telefone e WhatsApp: <a href={`tel:${SITE.phoneE164}`} data-track="telefone_contato">{SITE.phoneDisplay}</a></address>
         <iframe class="map" title="Mapa: escritório da Galfort na Rua Manoel de Oliveira, 269, Mogi das Cruzes" src={mapSrc} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
