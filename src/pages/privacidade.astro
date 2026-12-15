@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, whatsappLink } from '../data/site';
+
+const a = SITE.address;
+---
+<Base
+  title="Política de Privacidade | Galfort"
+  description="Como a Galfort trata os dados enviados pelo formulário e pelo WhatsApp, e como funcionam os cookies de medição deste site."
+  path="/privacidade/"
+  solidHeader
+  breadcrumbs={[{ name: 'Início', path: '/' }, { name: 'Política de privacidade', path: '/privacidade/' }]}
+>
+  <section class="section">
+    <div class="container" style="max-width:760px">
+      <h1 style="color:var(--navy);font-size:2.4rem">Política de privacidade</h1>
+      <p>Esta página explica, de forma direta, quais dados este site coleta, para quê, e como você pode falar com a Galfort sobre eles.</p>
+
+      <h2 style="font-size:1.5rem">Dados que você envia</h2>
+      <p>Ao usar o formulário de contato, você envia <strong>nome, telefone, e-mail (opcional) e a sua mensagem</strong>. Usamos esses dados somente para responder ao seu pedido de orçamento ou contato e dar sequência à conversa comercial que você iniciou.</p>
+      <p>O formulário envia os dados por meio de um serviço do Google (Google Apps Script) usado pela Galfort para receber os pedidos do site. Depois do envio, o site também oferece um botão para continuar a conversa no <strong>WhatsApp</strong>, com a mensagem já preenchida; nesse caso, a conversa passa a acontecer no WhatsApp, nas condições daquela plataforma.</p>
+      <p>Se você chamar direto pelo WhatsApp ou pelo telefone, tratamos as informações que você compartilhar na conversa com a mesma finalidade: atender ao seu pedido.</p>
+
+      <h2 style="font-size:1.5rem">Cookies e medição</h2>
+      <p>Este site usa o Google Tag Manager (e, por meio dele, ferramentas de medição como o Google Analytics) para entender como as páginas são usadas. <strong>Esses cookies de medição só são ativados depois que você aceita no banner de cookies.</strong> Se você recusar, a medição não é carregada e o site funciona normalmente.</p>
+      <p>Você pode mudar de ideia a qualquer momento pelo link <button class="footer__link" type="button" data-consent-open style="color:var(--navy)">“Preferências de cookies”</button> no rodapé de qualquer página.</p>
+      <p>Quando você chega ao site por um anúncio ou campanha, o formulário pode registrar junto ao seu pedido informações de origem da visita (como a página de onde você enviou e parâmetros de campanha da URL), para a Galfort saber qual canal gerou o contato.</p>
+
+      <h2 style="font-size:1.5rem">Compartilhamento</h2>
+      <p>Não vendemos os seus dados. Eles são acessados pela equipe da Galfort e pelos serviços citados acima (Google e WhatsApp/Meta) apenas na medida necessária para receber e responder ao seu pedido.</p>
+
+      <h2 style="font-size:1.5rem">Seus direitos</h2>
+      <p>Você pode pedir a qualquer momento, pelos canais abaixo, a confirmação de que tratamos dados seus, o acesso a eles, a correção de dados incompletos ou desatualizados e a exclusão dos dados que você nos enviou, observadas as obrigações legais de guarda que possam se aplicar.</p>
+
+      <h2 style="font-size:1.5rem">Como falar com a Galfort</h2>
+      <address class="nap">
+        {SITE.name} – {SITE.legalTagline}<br />
+        {a.street}<br />
+        {a.neighborhood ? <>{a.neighborhood} – </> : null}{a.city}/{a.region}{a.postalCode ? <><br />CEP {a.postalCode}</> : null}<br />
+        Telefone e WhatsApp: <a href={`tel:${SITE.phoneE164}`} data-track="telefone_privacidade">{SITE.phoneDisplay}</a>
+      </address>
+      <p><a href={whatsappLink('Olá! Tenho uma dúvida sobre privacidade e os dados que enviei pelo site da Galfort.')} target="_blank" rel="noopener" data-track="whatsapp_privacidade">Chamar no WhatsApp</a></p>
+
+      <h2 style="font-size:1.5rem">Atualizações desta página</h2>
+      <p>Se a forma de tratar dados mudar, esta página será atualizada para refletir a prática vigente.</p>
+    </div>
+  </section>
+</Base>
