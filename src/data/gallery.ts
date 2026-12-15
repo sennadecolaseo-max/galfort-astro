@@ -65,4 +65,21 @@ export function photoAlt(n: number) {
   return ALT_OVERRIDES[n] ?? `Estrutura metálica pré-fabricada em obra da Galfort (projeto ${n})`;
 }
 
-export const GALLERY = Array.from({ length: GALLERY_COUNT }, (_, i) => ({ n: i + 1, alt: photoAlt(i + 1) }));
+// Aplicação correspondente, só onde a foto mostra claramente o tipo de obra.
+// Sem correspondência = sem link: não inventar cliente, cidade, ano nem tipo de obra.
+export const PHOTO_APP: Record<number, string> = {
+  1: 'comercial', 2: 'comercial', 3: 'comercial', 4: 'comercial', 8: 'comercial',
+  16: 'comercial', 25: 'comercial', 28: 'comercial', 30: 'comercial',
+  5: 'galpoes', 6: 'galpoes', 14: 'galpoes', 17: 'galpoes', 18: 'galpoes',
+  23: 'galpoes', 24: 'galpoes', 29: 'galpoes', 34: 'galpoes', 52: 'galpoes', 53: 'galpoes',
+  9: 'logistica', 11: 'logistica', 12: 'logistica', 15: 'logistica',
+  10: 'industrial', 13: 'industrial', 20: 'industrial', 21: 'industrial', 22: 'industrial',
+  42: 'edificios',
+  43: 'ginasios', 46: 'ginasios',
+};
+
+export const GALLERY = Array.from({ length: GALLERY_COUNT }, (_, i) => ({
+  n: i + 1,
+  alt: photoAlt(i + 1),
+  app: PHOTO_APP[i + 1] as string | undefined,
+}));

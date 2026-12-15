@@ -112,6 +112,12 @@ main.has-solid-header { padding-top: var(--header-h); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .gallery a { display: block; line-height: 0; }
 .gallery a:hover img { opacity: .9; }
+.gallery__item { margin: 0; }
+.gallery__item figcaption { font-size: .85rem; line-height: 1.45; color: #4a5560; padding-top: 8px; }
+.gallery__item figcaption a { color: var(--navy); }
+.card strong::first-letter { text-transform: uppercase; }
+.breadcrumbs--dark { color: #5b6b7a; }
+.breadcrumbs--dark a { color: var(--navy); }
 @media (max-width: 800px) { .photo-grid { grid-template-columns: 1fr; } }
 .lead { color: var(--muted); max-width: 820px; margin-inline: auto; }
 

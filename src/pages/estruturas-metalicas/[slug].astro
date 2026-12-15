@@ -34,6 +34,8 @@ const schema = [
   description={app.metaDescription}
   path={path}
   solidHeader
+  ogImage={app.ogImage}
+  ogImageAlt={app.ogAlt}
   schema={schema}
   breadcrumbs={[
     { name: 'Início', path: '/' },
@@ -55,13 +57,14 @@ const schema = [
       <div class="container prose">
         <h2>{s.h2}</h2>
         {s.p.map((t) => <p>{t}</p>)}
+        {s.list && <ul>{s.list.map((item) => <li>{item}</li>)}</ul>}
       </div>
     </section>
   ))}
 
   <section class="section">
     <div class="container prose">
-      <p>Veja obras reais na <a href="/galeria/">galeria de projetos</a> ou entenda <a href="/estrutura-metalica-pre-fabricada/">como funciona a estrutura metálica pré-fabricada</a>.</p>
+      <p>Veja fotos de obras na <a href="/galeria/">galeria de obras em estrutura metálica</a> ou entenda <a href="/estrutura-metalica-pre-fabricada/">o que é estrutura metálica pré-fabricada e quando usar</a>.</p>
     </div>
   </section>
 
@@ -71,7 +74,7 @@ const schema = [
     <div class="container">
       <h2>Outras aplicações</h2>
       <div class="cards">
-        {related.map((r) => <a class="card" href={`/estruturas-metalicas/${r.slug}/`}><strong>{r.label}</strong>{r.lead}</a>)}
+        {related.map((r) => <a class="card" href={`/estruturas-metalicas/${r.slug}/`}><strong>{r.anchor}</strong>{r.lead}</a>)}
       </div>
     </div>
   </section>
